@@ -1,46 +1,14 @@
-/** Thin fetch wrapper. Session lives in an httpOnly cookie; the bearer token
- *  is a fallback for non-cookie contexts. */
+/** Endpoint map. Session lives in an httpOnly cookie; the bearer token is a
+ *  fallback for non-cookie contexts.
+ *
+ *  Transport is a separate module so the published preview build can swap in a
+ *  static one without any caller knowing. */
 
-const TOKEN_KEY = 'aurum.token';
+import { ApiError, IS_DEMO, getToken, send, setToken } from './transport.js';
 
-export function getToken() {
-  try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
-}
-export function setToken(token) {
-  try { token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ }
-}
+export { ApiError, IS_DEMO, getToken, setToken };
 
-export class ApiError extends Error {
-  constructor(message, status, details) {
-    super(message);
-    this.status = status;
-    this.details = details;
-  }
-}
-
-async function request(method, path, body) {
-  const token = getToken();
-  const res = await fetch(`/api${path}`, {
-    method,
-    credentials: 'include',
-    headers: {
-      ...(body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-
-  if (res.status === 204) return null;
-
-  const text = await res.text();
-  let data;
-  try { data = text ? JSON.parse(text) : null; } catch { data = { error: text }; }
-
-  if (!res.ok) {
-    throw new ApiError(data?.error || `Request failed (${res.status})`, res.status, data?.details);
-  }
-  return data;
-}
+const request = send;
 
 const qs = (params) => {
   const clean = Object.entries(params ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== '');

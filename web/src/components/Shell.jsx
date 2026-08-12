@@ -9,7 +9,7 @@ import {
 } from './Icons.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useAsync } from '../lib/useAsync.js';
-import { Banking, Reports } from '../lib/api.js';
+import { Banking, IS_DEMO, Reports } from '../lib/api.js';
 import { titleCase } from '../lib/format.js';
 
 const NAV = [
@@ -176,6 +176,8 @@ export default function Shell({ children }) {
               }}
             />
           </div>
+
+          {IS_DEMO && <Badge variant="info" dot>Read-only preview</Badge>}
 
           {provider && (
             <Badge variant={provider.live ? 'ok' : 'warn'} dot live={provider.live}>
