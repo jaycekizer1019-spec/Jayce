@@ -28,12 +28,18 @@
     },
 
     /* Opens the visitor's mail client with a prepared message. Nothing is
-       stored or transmitted by this page itself. */
+       stored or transmitted by this page itself. Sandboxed frames can refuse
+       the navigation, so the caller's copy-to-clipboard fallback still stands. */
     mailto: function (subject, body) {
       var href = 'mailto:' + JSC.email +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
-      window.location.href = href;
+      try {
+        window.location.href = href;
+        return true;
+      } catch (err) {
+        return false;
+      }
     },
 
     copy: function (text) {
