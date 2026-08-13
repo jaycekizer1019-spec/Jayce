@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="fBase" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#04070e"/>
+      <stop offset="0.55" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#03060c"/>
+    </linearGradient>
+    <radialGradient id="fG1" cx="0.72" cy="0.2" r="0.62">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fG2" cx="0.2" cy="0.8" r="0.6">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fPaper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e8f0" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#e2e8f0" stop-opacity="0.03"/>
+    </linearGradient>
+    <pattern id="fLines" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 59.5 H60" stroke="#7dd3fc" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="fSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#fBase)"/>
+  <rect width="3840" height="2160" fill="url(#fLines)"/>
+  <rect width="3840" height="2160" fill="url(#fG1)"/>
+  <rect width="3840" height="2160" fill="url(#fG2)"/>
+
+  <g filter="url(#fSoft)" opacity="0.5">
+    <ellipse cx="2900" cy="480" rx="820" ry="320" fill="#0284c7" opacity="0.32"/>
+    <ellipse cx="700" cy="1700" rx="760" ry="300" fill="#be123c" opacity="0.22"/>
+  </g>
+
+  <g transform="translate(2360 300) rotate(-8)" opacity="0.55">
+    <rect x="0" y="0" width="900" height="1200" rx="26" fill="url(#fPaper)" stroke="#7dd3fc" stroke-opacity="0.3" stroke-width="3"/>
+    <g fill="#7dd3fc" fill-opacity="0.28">
+      <rect x="80" y="110" width="420" height="30" rx="15"/>
+      <rect x="80" y="186" width="740" height="16" rx="8"/>
+      <rect x="80" y="234" width="640" height="16" rx="8"/>
+      <rect x="80" y="282" width="700" height="16" rx="8"/>
+      <rect x="80" y="330" width="520" height="16" rx="8"/>
+      <rect x="80" y="416" width="740" height="16" rx="8"/>
+      <rect x="80" y="464" width="660" height="16" rx="8"/>
+      <rect x="80" y="512" width="720" height="16" rx="8"/>
+      <rect x="80" y="598" width="380" height="16" rx="8"/>
+      <rect x="80" y="646" width="600" height="16" rx="8"/>
+    </g>
+    <g fill="#f0b429" fill-opacity="0.4">
+      <rect x="80" y="760" width="260" height="24" rx="12"/>
+      <rect x="80" y="812" width="180" height="18" rx="9"/>
+    </g>
+    <g stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" fill="none">
+      <rect x="80" y="920" width="740" height="180" rx="16" stroke-dasharray="18 14"/>
+    </g>
+  </g>
+
+  <g transform="translate(1980 500) rotate(6)" opacity="0.3">
+    <rect x="0" y="0" width="880" height="1160" rx="26" fill="url(#fPaper)" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(300 900)" opacity="0.6">
+    <rect x="0" y="220" width="1000" height="440" rx="46" fill="#0a1122" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="4"/>
+    <rect x="120" y="0" width="760" height="240" rx="24" fill="#e2e8f0" fill-opacity="0.08" stroke="#7dd3fc" stroke-opacity="0.3" stroke-width="3"/>
+    <rect x="180" y="66" width="480" height="16" rx="8" fill="#7dd3fc" fill-opacity="0.3"/>
+    <rect x="180" y="114" width="380" height="14" rx="7" fill="#7dd3fc" fill-opacity="0.22"/>
+    <rect x="80" y="330" width="440" height="26" rx="13" fill="#f0b429" fill-opacity="0.4"/>
+    <g fill="#22d3ee" fill-opacity="0.5">
+      <circle cx="740" cy="380" r="26"/><circle cx="820" cy="380" r="26"/><circle cx="900" cy="380" r="26"/>
+      <circle cx="740" cy="470" r="26"/><circle cx="820" cy="470" r="26"/><circle cx="900" cy="470" r="26"/>
+    </g>
+    <rect x="80" y="560" width="840" height="40" rx="20" fill="#7dd3fc" fill-opacity="0.12"/>
+  </g>
+
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round">
+    <path d="M1420 1080 C 1600 980, 1760 1200, 1940 1080" />
+    <path d="M1420 1200 C 1620 1060, 1800 1320, 2000 1180" stroke-opacity="0.22"/>
+  </g>
+
+  <g stroke="#94a3b8" stroke-opacity="0.12" stroke-width="2" fill="none">
+    <path d="M0 200 H3840M0 1960 H3840" stroke-dasharray="12 20"/>
+  </g>
+</svg>
