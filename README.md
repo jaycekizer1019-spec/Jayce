@@ -13,6 +13,10 @@ Sign in with `admin@aurumpayroll.test` / `aurum1234`.
 
 For a single-port build: `npm run build && npm start` → http://localhost:4000
 
+**Also in this repo:** [`site/`](site/README.md) — Jace Site Commerce, a
+dependency-free 4K marketing site with a live estimator and payroll agent.
+Open `site/index.html`.
+
 ---
 
 ## Read this before you pay anyone real money

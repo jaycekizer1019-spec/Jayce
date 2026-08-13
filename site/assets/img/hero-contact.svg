@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cBase" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#04070f"/>
+      <stop offset="0.5" stop-color="#071427"/>
+      <stop offset="1" stop-color="#04070f"/>
+    </linearGradient>
+    <radialGradient id="cGlow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#0ea5e9" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cGlow2" cx="0.12" cy="0.85" r="0.5">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f0b429" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="cDots" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.5" fill="#7dd3fc" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="cSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#cBase)"/>
+  <rect width="3840" height="2160" fill="url(#cDots)"/>
+  <rect width="3840" height="2160" fill="url(#cGlow)"/>
+  <rect width="3840" height="2160" fill="url(#cGlow2)"/>
+
+  <g transform="translate(1920 1080)" fill="none" stroke="url(#cRing)">
+    <circle r="260" stroke-width="3" opacity="0.9"/>
+    <circle r="470" stroke-width="2.5" opacity="0.7"/>
+    <circle r="700" stroke-width="2" opacity="0.5"/>
+    <circle r="960" stroke-width="2" opacity="0.35"/>
+    <circle r="1250" stroke-width="2" opacity="0.22"/>
+    <circle r="1580" stroke-width="2" opacity="0.14"/>
+  </g>
+
+  <g transform="translate(1920 1080)" filter="url(#cSoft)" opacity="0.55">
+    <circle r="200" fill="#22d3ee" opacity="0.5"/>
+  </g>
+
+  <g transform="translate(1920 1080)" stroke="#7dd3fc" stroke-opacity="0.16" stroke-width="2">
+    <line x1="-1800" y1="0" x2="1800" y2="0"/>
+    <line x1="0" y1="-1050" x2="0" y2="1050"/>
+    <line x1="-1300" y1="-760" x2="1300" y2="760"/>
+    <line x1="-1300" y1="760" x2="1300" y2="-760"/>
+  </g>
+
+  <g fill="#f0b429">
+    <circle cx="1920" cy="820" r="12" opacity="0.85"/>
+    <circle cx="2390" cy="1080" r="10" opacity="0.7"/>
+    <circle cx="1450" cy="1080" r="10" opacity="0.7"/>
+    <circle cx="1920" cy="1780" r="9" opacity="0.55"/>
+  </g>
+
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+    <path d="M300 1700 q 60 -90 120 0" opacity="0.6"/>
+    <path d="M240 1760 q 120 -180 240 0" opacity="0.45"/>
+    <path d="M180 1820 q 180 -270 360 0" opacity="0.3"/>
+    <path d="M3540 460 q -60 90 -120 0" opacity="0.6"/>
+    <path d="M3600 400 q -120 180 -240 0" opacity="0.45"/>
+    <path d="M3660 340 q -180 270 -360 0" opacity="0.3"/>
+  </g>
+</svg>
