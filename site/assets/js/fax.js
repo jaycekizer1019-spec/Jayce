@@ -213,16 +213,19 @@
     });
   });
 
-  els.export.addEventListener('click', function () {
+  function buildCsv() {
     var esc = function (v) { return '"' + plain(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-    var csv = ['Organization,Fax number,Category,Status,Note']
+    return '﻿' + ['Organization,Fax number,Category,Status,Note']
       .concat(state.rows.map(function (r) {
         return [r.name, r.number, r.category, r.status === 'live' ? 'Verified' : 'Unverified', r.note]
           .map(esc).join(',');
       }))
       .join('\r\n');
+  }
 
-    var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+  /* Plain hosts: build a blob and click a link. */
+  function downloadDirect(csv) {
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -231,8 +234,49 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-
     JSC.status(els.msg, 'Exported ' + state.rows.length + ' entries to CSV.', 'ok');
+  }
+
+  /* Embedded viewers hand the file over through the host, which asks the
+     viewer to confirm and can decline. csv is an extended file type and may
+     not be enabled, so fall back to .txt with identical contents. */
+  function downloadViaHost(downloads, csv, filename) {
+    downloads.save({ filename: filename, data: csv }).then(function () {
+      JSC.status(els.msg, 'Exported ' + state.rows.length + ' entries to ' + filename + '.', 'ok');
+    }).catch(function (err) {
+      var code = (err && err.code) || 'unavailable';
+
+      if (code === 'extension_not_enabled' && /\.csv$/.test(filename)) {
+        downloadViaHost(downloads, csv, filename.replace(/\.csv$/, '.txt'));
+        return;
+      }
+
+      switch (code) {
+        case 'declined':
+          JSC.status(els.msg, 'Export cancelled.', 'info');
+          break;
+        case 'rate_limited':
+          JSC.status(els.msg, 'A download prompt is already open — finish that one, then export again.', 'info');
+          break;
+        case 'too_large':
+          JSC.status(els.msg, 'This list is too large to export in one file. Remove some entries and try again.', 'err');
+          break;
+        case 'bad_request':
+        case 'transform_error':
+          JSC.status(els.msg, 'Could not build the export file.', 'err');
+          break;
+        default:
+          els.export.hidden = true;
+          JSC.status(els.msg, 'Downloads are not available in this viewer. Open the site directly to export your list.', 'err');
+      }
+    });
+  }
+
+  els.export.addEventListener('click', function () {
+    var csv = buildCsv();
+    var downloads = window.claude && window.claude.downloads;
+    if (downloads) downloadViaHost(downloads, csv, 'jace-site-commerce-fax-list.csv');
+    else downloadDirect(csv);
   });
 
   els.reset.addEventListener('click', function () {
